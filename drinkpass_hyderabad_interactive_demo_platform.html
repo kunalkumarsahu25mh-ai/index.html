@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DrinkPass — One Membership. More Places to Discover. | Hyderabad Pilot Demo</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              950: '#141210',
+              900: '#1F1B18',
+              800: '#2C2622',
+              700: '#3D3530',
+            },
+            ivory: {
+              50: '#FDFBF7',
+              100: '#FAF7F2',
+              200: '#F2ECE1',
+              300: '#E5DBC9',
+            },
+            amber: {
+              gold: '#C88A3B',
+              light: '#D99B43',
+              pale: '#F7EBD9',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+      background-color: #FAF7F2;
+      color: #1F1B18;
+    }
+    h1, h2, h3, .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5C8B5;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C88A3B;
+    }
+    /* Metallic card sheen for Digital Pass */
+    .pass-card-gradient {
+      background: linear-gradient(135deg, #141210 0%, #26201B 48%, #1A1613 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .pass-card-gradient::after {
+      content: '';
+      position: absolute;
+      top: -60%;
+      right: -25%;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(217, 155, 67, 0.22) 0%, rgba(217, 155, 67, 0) 70%);
+      pointer-events: none;
+    }
+    .toast-enter {
+      animation: slideUpFade 0.28s ease-out forwards;
+    }
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-gold/25 selection:text-espresso-950">
+
+  <!-- Top Demo Notice Banner -->
+  <div class="bg-espresso-950 text-ivory-200 text-xs sm:text-sm py-2 px-4 text-center border-b border-espresso-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+      <span class="inline-flex items-center gap-1.5 font-medium text-amber-light">
+        <span class="w-2 h-2 rounded-full bg-amber-light animate-pulse"></span>
+        Interactive Pilot Demo — Hyderabad Launch Edition
+      </span>
+      <span class="hidden sm:inline text-espresso-700">|</span>
+      <span class="text-ivory-300/90">Demo Model (No Payment Processing)</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-espresso-900/95 backdrop-blur-md border-b border-espresso-800 text-ivory-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-light to-amber-gold flex items-center justify-center text-espresso-950 shadow-md group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8l-1 7a3 3 0 01-3 3v0a3 3 0 01-3-3L8 3zM12 13v8m-4 0h8" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-white">DrinkPass</span>
+            <span class="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-amber-light -mt-1">Hyderabad</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-ivory-200">
+          <a href="#venues" class="hover:text-amber-light transition-colors">Discover Venues</a>
+          <a href="#how-it-works" class="hover:text-amber-light transition-colors">How It Works</a>
+          <a href="#plans" class="hover:text-amber-light transition-colors">Plans</a>
+          <a href="#planner" class="hover:text-amber-light transition-colors inline-flex items-center gap-1.5">
+            Outing Planner
+            <span id="nav-planner-count" class="hidden px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-gold text-espresso-950">0</span>
+          </a>
+          <a href="#dashboard" class="hover:text-amber-light transition-colors inline-flex items-center gap-1.5">
+            My Pass &amp; Bookings
+            <span id="nav-bookings-count" class="hidden px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-ivory-200 text-espresso-950">0</span>
+          </a>
+          <a href="#compliance" class="hover:text-amber-light transition-colors">Compliance &amp; About</a>
+        </nav>
+
+        <!-- Right: Member Status Pill & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#dashboard" id="nav-status-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-espresso-800 border border-amber-gold/40 text-amber-light hover:bg-espresso-700 transition-colors">
+            <span class="w-2 h-2 rounded-full bg-ivory-300" id="nav-status-dot"></span>
+            <span id="nav-status-text">Guest</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg text-ivory-200 hover:bg-espresso-800 focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-espresso-900 border-t border-espresso-800 px-4 pt-2 pb-4 space-y-1">
+      <a href="#venues" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ivory-200 hover:bg-espresso-800 hover:text-amber-light">Discover Venues</a>
+      <a href="#how-it-works" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ivory-200 hover:bg-espresso-800 hover:text-amber-light">How It Works</a>
+      <a href="#plans" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ivory-200 hover:bg-espresso-800 hover:text-amber-light">Membership Plans</a>
+      <a href="#planner" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ivory-200 hover:bg-espresso-800 hover:text-amber-light">Outing Planner</a>
+      <a href="#dashboard" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ivory-200 hover:bg-espresso-800 hover:text-amber-light">My Pass &amp; Bookings</a>
+      <a href="#compliance" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ivory-200 hover:bg-espresso-800 hover:text-amber-light">Compliance &amp; About</a>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section id="top" class="relative bg-espresso-950 text-ivory-50 overflow-hidden">
+    <!-- Subtle ambient radial glow -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-gold/15 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-amber-light/10 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-espresso-800/90 border border-amber-gold/30 text-amber-light text-xs font-semibold uppercase tracking-wider mb-6">
+          <span>Hyderabad Pilot</span>
+          <span>•</span>
+          <span>Jubilee Hills · Gachibowli · Banjara Hills</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12] mb-6">
+          One Membership.<br />
+          <span class="text-amber-light italic">More Places to Discover.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-ivory-300/90 leading-relaxed max-w-2xl mb-9">
+          Discover curated Hyderabad cafés, restaurants, and licensed hospitality venues, plan effortless outings, reserve tables, and unlock transparent member benefits — all through one digital pass.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#venues" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amber-gold hover:bg-amber-light text-espresso-950 font-semibold text-sm sm:text-base shadow-lg shadow-amber-gold/20 transition-all">
+            Explore Hyderabad Venues
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <a href="#plans" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-espresso-800 hover:bg-espresso-700 text-ivory-50 border border-espresso-700 font-semibold text-sm sm:text-base transition-all">
+            Try Demo Membership
+          </a>
+        </div>
+      </div>
+
+      <!-- Key Value Stats Bar -->
+      <div class="mt-14 pt-8 border-t border-espresso-800 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-espresso-900/70 border border-espresso-800 rounded-2xl p-4 sm:p-5">
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-amber-light">12+</p>
+          <p class="text-xs sm:text-sm text-ivory-300 mt-1">Curated Hyderabad Venues</p>
+        </div>
+        <div class="bg-espresso-900/70 border border-espresso-800 rounded-2xl p-4 sm:p-5">
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-amber-light">0%</p>
+          <p class="text-xs sm:text-sm text-ivory-300 mt-1">Zero Restaurant Commissions</p>
+        </div>
+        <div class="bg-espresso-900/70 border border-espresso-800 rounded-2xl p-4 sm:p-5">
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-amber-light">Instant QR</p>
+          <p class="text-xs sm:text-sm text-ivory-300 mt-1">Verified Venue Check-In</p>
+        </div>
+        <div class="bg-espresso-900/70 border border-espresso-800 rounded-2xl p-4 sm:p-5">
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-amber-light">100%</p>
+          <p class="text-xs sm:text-sm text-ivory-300 mt-1">Customer-Funded Model</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INTERACTIVE HYDERABAD VENUE DISCOVERY SECTION -->
+  <section id="venues" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-gold">Hyderabad Pilot Catalogue</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-950 mt-2">Discover Partner Venues</h2>
+        <p class="text-espresso-700 mt-2 max-w-2xl text-sm sm:text-base">
+          Browse verified cafés, bistros, and licensed lounges across Hyderabad. Filter by neighbourhood, occasion, or budget, build an outing plan, or reserve directly with your DrinkPass.
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="toggle-favs-filter" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-ivory-300 bg-white text-sm font-semibold text-espresso-900 hover:border-amber-gold transition-colors">
+          <svg class="w-4 h-4 text-rose-500" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span>Saved (<span id="fav-count-badge">0</span>)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="bg-white rounded-2xl border border-ivory-300/80 shadow-sm p-4 sm:p-6 mb-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Search -->
+        <div class="lg:col-span-1">
+          <label for="venue-search" class="block text-xs font-semibold uppercase tracking-wider text-espresso-700 mb-1.5">Search</label>
+          <div class="relative">
+            <input id="venue-search" type="text" placeholder="Venue, cuisine, vibe..." class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 text-sm focus:outline-none focus:ring-2 focus:ring-amber-gold/50 focus:border-amber-gold" />
+            <svg class="w-4 h-4 text-espresso-700/60 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Neighborhood -->
+        <div>
+          <label for="filter-neighborhood" class="block text-xs font-semibold uppercase tracking-wider text-espresso-700 mb-1.5">Neighbourhood</label>
+          <select id="filter-neighborhood" class="w-full px-3 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 text-sm focus:outline-none focus:ring-2 focus:ring-amber-gold/50 focus:border-amber-gold">
+            <option value="All">All Neighbourhoods</option>
+            <option value="Jubilee Hills">Jubilee Hills</option>
+            <option value="Gachibowli">Gachibowli</option>
+            <option value="Banjara Hills">Banjara Hills</option>
+            <option value="Kondapur / HITEC City">Kondapur / HITEC City</option>
+          </select>
+        </div>
+
+        <!-- Category -->
+        <div>
+          <label for="filter-category" class="block text-xs font-semibold uppercase tracking-wider text-espresso-700 mb-1.5">Category</label>
+          <select id="filter-category" class="w-full px-3 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 text-sm focus:outline-none focus:ring-2 focus:ring-amber-gold/50 focus:border-amber-gold">
+            <option value="All">All Categories</option>
+            <option value="Specialty Café">Specialty Café</option>
+            <option value="Bistro & Dining">Bistro &amp; Dining</option>
+            <option value="Licensed Lounge / Brewery (21+)">Licensed Lounge / Brewery (21+)</option>
+          </select>
+        </div>
+
+        <!-- Occasion -->
+        <div>
+          <label for="filter-occasion" class="block text-xs font-semibold uppercase tracking-wider text-espresso-700 mb-1.5">Occasion</label>
+          <select id="filter-occasion" class="w-full px-3 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 text-sm focus:outline-none focus:ring-2 focus:ring-amber-gold/50 focus:border-amber-gold">
+            <option value="All">All Occasions</option>
+            <option value="Coffee & Work">Coffee &amp; Work</option>
+            <option value="Brunch & Hangout">Brunch &amp; Hangout</option>
+            <option value="Date Night">Date Night</option>
+            <option value="Group Outing">Group Outing</option>
+          </select>
+        </div>
+
+        <!-- Budget -->
+        <div>
+          <label for="filter-budget" class="block text-xs font-semibold uppercase tracking-wider text-espresso-700 mb-1.5">Budget (For Two)</label>
+          <select id="filter-budget" class="w-full px-3 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 text-sm focus:outline-none focus:ring-2 focus:ring-amber-gold/50 focus:border-amber-gold">
+            <option value="All">All Budgets</option>
+            <option value="under1200">Under ₹1,200</option>
+            <option value="1200to1800">₹1,200 – ₹1,800</option>
+            <option value="above1800">₹1,800+</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-ivory-200 text-xs text-espresso-700">
+        <span id="venue-results-count">Showing 12 of 12 Hyderabad venues</span>
+        <button id="reset-filters-btn" type="button" class="text-amber-gold hover:underline font-semibold">Reset all filters</button>
+      </div>
+    </div>
+
+    <!-- Venue Cards Grid -->
+    <div id="venues-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated dynamically by JavaScript -->
+    </div>
+  </section>
+
+  <!-- 3. MEMBERSHIP PLANS SECTION (STRICTLY NO PAYMENT MODE) -->
+  <section id="plans" class="py-16 sm:py-24 bg-espresso-950 text-ivory-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-gold/15 border border-amber-gold/30 text-amber-light text-xs font-semibold uppercase tracking-wider mb-3">
+          Demo Mode — No Payment Required
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Simple, Transparent Membership</h2>
+        <p class="text-ivory-300/90 mt-3 text-sm sm:text-base">
+          Customer-funded model — no hidden restaurant commissions. Select any tier below to test the full interactive demo (no payment required).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <!-- Plan 1: Basic -->
+        <div class="bg-espresso-900 border border-espresso-800 rounded-3xl p-7 sm:p-8 flex flex-col justify-between hover:border-amber-gold/40 transition-colors">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-2xl font-bold text-white">Basic</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-espresso-800 text-ivory-300">Monthly</span>
+            </div>
+            <div class="mt-5 flex items-baseline gap-1">
+              <span class="font-serif text-4xl font-bold text-white">₹499</span>
+              <span class="text-sm text-ivory-300">/ month</span>
+            </div>
+            <p class="text-xs text-ivory-300/80 mt-2">Ideal for casual café explorers discovering new neighbourhoods.</p>
+
+            <ul class="mt-7 space-y-3 text-sm text-ivory-200">
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-light mt-0.5">✓</span>
+                <span>Full Hyderabad venue discovery &amp; verified guides</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-light mt-0.5">✓</span>
+                <span>Curated neighbourhood &amp; occasion lists</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-light mt-0.5">✓</span>
+                <span>Personal member profile &amp; saved favourites</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-light mt-0.5">✓</span>
+                <span>Standard table booking assistance</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-light mt-0.5">✓</span>
+                <span>Unique QR booking confirmation codes</span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openPlanModal('Basic', '₹499 / month')" class="mt-8 w-full py-3.5 px-5 rounded-xl bg-espresso-800 hover:bg-espresso-700 border border-ivory-300/20 text-white font-semibold text-sm transition-all">
+            Activate Basic (Demo)
+          </button>
+        </div>
+
+        <!-- Plan 2: Plus (Most Popular) -->
+        <div class="relative bg-gradient-to-b from-espresso-800 to-espresso-900 border-2 border-amber-gold rounded-3xl p-7 sm:p-8 flex flex-col justify-between shadow-2xl shadow-amber-gold/10">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+            <span class="px-4 py-1 rounded-full bg-amber-gold text-espresso-950 text-xs font-bold uppercase tracking-wider shadow">Most Popular</span>
+          </div>
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-2xl font-bold text-white">Plus</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-gold/20 text-amber-light">Monthly</span>
+            </div>
+            <div class="mt-5 flex items-baseline gap-1">
+              <span class="font-serif text-4xl font-bold text-amber-light">₹899</span>
+              <span class="text-sm text-ivory-300">/ month</span>
+            </div>
+            <p class="text-xs text-ivory-300/80 mt-2">Built for regular diners, weekend planners, and social groups.</p>
+
+            <ul class="mt-7 space-y-3 text-sm text-ivory-100">
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-light mt-0.5">✓</span>
+                <span class="font-medium">Everything in Basic</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-light mt-0.5">✓</span>
+                <span>Priority reservation assistance</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-light mt-0.5">✓</span>
+                <span>Multi-venue curated outing itineraries</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-light mt-0.5">✓</span>
+                <span>Selected non-alcoholic &amp; hospitality member benefits at partner outlets</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-light mt-0.5">✓</span>
+                <span>Dedicated concierge outing planning</span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openPlanModal('Plus', '₹899 / month')" class="mt-8 w-full py-3.5 px-5 rounded-xl bg-amber-gold hover:bg-amber-light text-espresso-950 font-bold text-sm shadow-lg shadow-amber-gold/20 transition-all">
+            Activate Plus (Demo)
+          </button>
+        </div>
+
+        <!-- Plan 3: Annual -->
+        <div class="relative bg-espresso-900 border border-espresso-800 rounded-3xl p-7 sm:p-8 flex flex-col justify-between hover:border-amber-gold/40 transition-colors">
+          <div class="absolute -top-3.5 right-6">
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold">Best Value — Save ₹6,788 vs Plus Monthly</span>
+          </div>
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-2xl font-bold text-white">Annual</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-espresso-800 text-ivory-300">12 Months</span>
+            </div>
+            <div class="mt-5 flex items-baseline gap-1">
+              <span class="font-serif text-4xl font-bold text-white">₹4,000</span>
+              <span class="text-sm text-ivory-300">/ year</span>
+            </div>
+            <p class="text-xs text-amber-light mt-2">~₹333/month effective — full year of Plus privileges.</p>
+
+            <ul class="mt-7 space-y-3 text-sm text-ivory-200">
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-light mt-0.5">✓</span>
+                <span>All Plus membership benefits for 12 months</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-light mt-0.5">✓</span>
+                <span>Priority access to new Hyderabad pilot venues</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-light mt-0.5">✓</span>
+                <span>Early invite to curated community tastings &amp; workshops</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-light mt-0.5">✓</span>
+                <span>Clear refund &amp; consumer protection terms</span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openPlanModal('Annual', '₹4,000 / year')" class="mt-8 w-full py-3.5 px-5 rounded-xl bg-espresso-800 hover:bg-espresso-700 border border-amber-gold/40 text-amber-light font-semibold text-sm transition-all">
+            Activate Annual (Demo)
+          </button>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-ivory-300/70 mt-8">
+        Note: This is an interactive academic prototype. No payment gateway, card, or UPI details are collected.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE OUTING PLANNER (MULTI-VENUE ITINERARY BUILDER) -->
+  <section id="planner" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: Curated 1-Click Itineraries -->
+      <div class="lg:col-span-5">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-gold">Multi-Venue Outing Planner</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-950 mt-2">Plan a Seamless Circuit</h2>
+        <p class="text-espresso-700 mt-2 text-sm sm:text-base">
+          Combine 2–3 Hyderabad venues into one cohesive outing, or load a curated neighbourhood circuit in one click.
+        </p>
+
+        <div class="mt-6 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-espresso-700">1-Click Curated Hyderabad Circuits</p>
+
+          <button type="button" onclick="loadCuratedItinerary('jubilee-cafe')" class="w-full text-left p-4 rounded-2xl bg-white border border-ivory-300 hover:border-amber-gold shadow-sm transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-espresso-950 group-hover:text-amber-gold transition-colors">Jubilee Hills Café Hop</span>
+              <span class="text-xs font-semibold text-amber-gold">Load →</span>
+            </div>
+            <p class="text-xs text-espresso-700 mt-1">Cafe Dori (Morning Espresso) → Bel Posto (Brunch) → PS Cheese Cafe (Dessert)</p>
+          </button>
+
+          <button type="button" onclick="loadCuratedItinerary('gachibowli-weekend')" class="w-full text-left p-4 rounded-2xl bg-white border border-ivory-300 hover:border-amber-gold shadow-sm transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-espresso-950 group-hover:text-amber-gold transition-colors">Gachibowli Weekend Hangout</span>
+              <span class="text-xs font-semibold text-amber-gold">Load →</span>
+            </div>
+            <p class="text-xs text-espresso-700 mt-1">Cafe Eclat (Matcha &amp; Work) → Zero40 Brewing (Evening Woodfired Pizza &amp; Brews)</p>
+          </button>
+
+          <button type="button" onclick="loadCuratedItinerary('date-night')" class="w-full text-left p-4 rounded-2xl bg-white border border-ivory-300 hover:border-amber-gold shadow-sm transition-all group">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-espresso-950 group-hover:text-amber-gold transition-colors">Date Night Circuit</span>
+              <span class="text-xs font-semibold text-amber-gold">Load →</span>
+            </div>
+            <p class="text-xs text-espresso-700 mt-1">Lé Vantage Café Bar (Sunset Coffee) → Farzi Cafe Hyderabad (Modern Indian Dinner)</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Active Itinerary Builder Card -->
+      <div class="lg:col-span-7 bg-white rounded-3xl border border-ivory-300 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-ivory-200">
+          <div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-espresso-950">Your Active Outing Plan</h3>
+            <p class="text-xs text-espresso-700 mt-0.5">Add up to 4 stops from the venue catalogue or load a circuit.</p>
+          </div>
+          <button type="button" onclick="clearItinerary()" class="text-xs font-semibold text-rose-600 hover:underline">Clear Plan</button>
+        </div>
+
+        <div id="itinerary-list" class="mt-5 space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div id="itinerary-summary" class="hidden mt-6 pt-5 border-t border-ivory-200 flex flex-wrap items-center justify-between gap-4">
+          <div class="text-sm text-espresso-700">
+            Estimated spend for two: <strong id="itinerary-budget" class="text-espresso-950">₹0</strong>
+          </div>
+          <button type="button" onclick="bookFirstInItinerary()" class="px-5 py-2.5 rounded-xl bg-espresso-950 hover:bg-espresso-800 text-amber-light font-semibold text-sm transition-colors">
+            Reserve First Stop →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MY DIGITAL PASS, QR BOOKINGS & FEEDBACK DASHBOARD -->
+  <section id="dashboard" class="py-16 sm:py-24 bg-ivory-200/60 border-y border-ivory-300/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-gold">Member Dashboard</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-950 mt-2">My Digital Pass &amp; QR Bookings</h2>
+        <p class="text-espresso-700 mt-2 text-sm sm:text-base">
+          View your active DrinkPass membership card, manage table reservations, simulate venue QR check-ins (with duplicate-redemption lock), and rate your visits.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Digital Membership Card -->
+        <div class="lg:col-span-5">
+          <div class="pass-card-gradient rounded-3xl p-6 sm:p-8 text-ivory-50 shadow-xl border border-amber-gold/30">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="font-serif text-xl font-bold text-white">DrinkPass</span>
+                <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-gold/20 text-amber-light border border-amber-gold/30">Hyderabad</span>
+              </div>
+              <span id="card-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-espresso-800 text-ivory-300 border border-espresso-700">Guest Mode</span>
+            </div>
+
+            <div class="mt-8">
+              <p class="text-[11px] uppercase tracking-widest text-ivory-300/70">Member Name</p>
+              <p id="card-member-name" class="font-serif text-2xl font-bold text-white mt-0.5">Guest Explorer</p>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-4 pt-5 border-t border-espresso-800">
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-ivory-300/70">Active Tier</p>
+                <p id="card-tier" class="text-sm font-bold text-amber-light mt-0.5">None (Select a Demo Plan)</p>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-ivory-300/70">Member ID</p>
+                <p id="card-member-id" class="text-sm font-mono text-ivory-200 mt-0.5">DP-GUEST-0000</p>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-ivory-300/70">Validity</p>
+                <p id="card-validity" class="text-xs text-ivory-200 mt-0.5">Demo Session</p>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-ivory-300/70">Payment Status</p>
+                <p class="text-xs text-emerald-300 font-semibold mt-0.5">Demo — ₹0 Charged</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a href="#plans" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-espresso-950 hover:bg-espresso-800 text-white text-xs sm:text-sm font-semibold transition-colors">
+              Switch Demo Plan
+            </a>
+            <button type="button" onclick="resetDemoState()" class="py-2.5 px-4 rounded-xl bg-white border border-ivory-300 hover:border-rose-400 text-espresso-700 hover:text-rose-600 text-xs sm:text-sm font-semibold transition-colors">
+              Reset Demo
+            </button>
+          </div>
+        </div>
+
+        <!-- Reservations & QR Codes List -->
+        <div class="lg:col-span-7">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-espresso-950">Your Reservations &amp; Passes</h3>
+            <span id="bookings-summary-pill" class="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-ivory-300 text-espresso-700">0 Bookings</span>
+          </div>
+
+          <div id="bookings-list" class="space-y-4">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. HOW IT WORKS & REGULATORY COMPLIANCE SECTION -->
+  <section id="how-it-works" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-gold">Customer Workflow</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-950 mt-2">How DrinkPass Works</h2>
+      <p class="text-espresso-700 mt-2 text-sm sm:text-base">
+        A streamlined, website-first hospitality journey designed for transparency and zero friction.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bg-white rounded-2xl border border-ivory-300 p-5">
+        <span class="inline-flex w-8 h-8 rounded-lg bg-amber-pale text-amber-gold font-bold text-sm items-center justify-center mb-3">1</span>
+        <h3 class="font-serif text-lg font-bold text-espresso-950">Discover &amp; Filter</h3>
+        <p class="text-xs text-espresso-700 mt-1.5 leading-relaxed">Explore verified Hyderabad cafés, bistros, and licensed venues by neighbourhood, budget, and occasion.</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-ivory-300 p-5">
+        <span class="inline-flex w-8 h-8 rounded-lg bg-amber-pale text-amber-gold font-bold text-sm items-center justify-center mb-3">2</span>
+        <h3 class="font-serif text-lg font-bold text-espresso-950">Select Membership</h3>
+        <p class="text-xs text-espresso-700 mt-1.5 leading-relaxed">Choose Basic, Plus, or Annual with clear terms, DPDP privacy consent, and no hidden fees.</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-ivory-300 p-5">
+        <span class="inline-flex w-8 h-8 rounded-lg bg-amber-pale text-amber-gold font-bold text-sm items-center justify-center mb-3">3</span>
+        <h3 class="font-serif text-lg font-bold text-espresso-950">Plan &amp; Reserve</h3>
+        <p class="text-xs text-espresso-700 mt-1.5 leading-relaxed">Build multi-venue outings and confirm table reservations with instant timestamped QR booking codes.</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-ivory-300 p-5">
+        <span class="inline-flex w-8 h-8 rounded-lg bg-amber-pale text-amber-gold font-bold text-sm items-center justify-center mb-3">4</span>
+        <h3 class="font-serif text-lg font-bold text-espresso-950">Present QR &amp; Rate</h3>
+        <p class="text-xs text-espresso-700 mt-1.5 leading-relaxed">Venue staff scan your single-use QR code to verify your booking and non-alcoholic benefit, then share feedback.</p>
+      </div>
+    </div>
+
+    <!-- Regulatory & Transparency Framework -->
+    <div id="compliance" class="mt-20 pt-14 border-t border-ivory-300">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-gold">Governance &amp; Legal Safeguards</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-950 mt-2">Transparency &amp; Regulatory Framework</h2>
+        <p class="text-espresso-700 mt-2 text-sm sm:text-base">
+          Built with strict adherence to Telangana Excise regulations, RBI payment guidelines, FSSAI standards, and the Digital Personal Data Protection Act, 2023.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-ivory-300 p-6">
+          <h3 class="font-serif text-xl font-bold text-espresso-950">Customer-Funded Model</h3>
+          <p class="text-sm text-espresso-700 mt-2 leading-relaxed">
+            DrinkPass generates revenue solely through transparent member subscriptions (Basic, Plus, Annual). We charge <strong>zero commissions or listing fees</strong> to participating Hyderabad cafés and restaurants.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-ivory-300 p-6">
+          <h3 class="font-serif text-xl font-bold text-espresso-950">Telangana Excise &amp; 21+ Compliance</h3>
+          <p class="text-sm text-espresso-700 mt-2 leading-relaxed">
+            DrinkPass does <strong>not</strong> sell alcohol, hold inventory, or offer prepaid cross-outlet alcohol redemption in this pilot. Alcohol, if ordered, is sold and served directly by duly licensed venues subject to 21+ ID verification.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-ivory-300 p-6">
+          <h3 class="font-serif text-xl font-bold text-espresso-950">No Stored-Value Wallet (RBI Compliant)</h3>
+          <p class="text-sm text-espresso-700 mt-2 leading-relaxed">
+            DrinkPass operates as a pure digital membership platform. It does not issue a stored-value wallet, pool customer funds, or settle merchant bills, keeping the pilot outside RBI PPI/aggregator wallet triggers.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-ivory-300 p-6">
+          <h3 class="font-serif text-xl font-bold text-espresso-950">DPDP Act 2023 &amp; FSSAI Verified</h3>
+          <p class="text-sm text-espresso-700 mt-2 leading-relaxed">
+            All partner venues are onboarded with verified FSSAI registration/licences. Customer data follows strict data minimisation and explicit consent standards under the Digital Personal Data Protection Act, 2023.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="bg-espresso-950 text-ivory-300 border-t border-espresso-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-espresso-800">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-serif text-2xl font-bold text-white">DrinkPass</span>
+            <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-gold/20 text-amber-light">Demo</span>
+          </div>
+          <p class="text-xs text-ivory-300/80 mt-3 leading-relaxed">
+            One Membership. More Places to Discover. A digital hospitality membership platform for curated multi-outlet café and restaurant experiences in Hyderabad.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Hyderabad Pilot Neighbourhoods</h4>
+          <ul class="text-xs space-y-2 text-ivory-300/80">
+            <li>Jubilee Hills (Road No. 10, 36, 45)</li>
+            <li>Gachibowli &amp; Financial District</li>
+            <li>Banjara Hills</li>
+            <li>Kondapur / HITEC City (Expanding)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Quick Links</h4>
+          <ul class="text-xs space-y-2 text-ivory-300/80">
+            <li><a href="#venues" class="hover:text-amber-light">Discover Venues</a></li>
+            <li><a href="#plans" class="hover:text-amber-light">Membership Plans (Demo)</a></li>
+            <li><a href="#planner" class="hover:text-amber-light">Outing Planner</a></li>
+            <li><a href="#dashboard" class="hover:text-amber-light">My Digital Pass</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 text-xs text-ivory-300/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <p>
+          <strong class="text-ivory-200">Academic Prototype</strong> — ICFAI Business School (IBS) Hyderabad | Entrepreneurship Development (Section B, Group 12): Vinay Gahlawat, Priya Shaw, Kunal Kumar Sahu, Tahami, Prakhar &amp; Survi.
+        </p>
+        <p class="shrink-0">Demo Model • No Payment Processing</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal 1: Demo Plan Activation (ZERO PAYMENT FIELDS) -->
+  <div id="plan-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso-950/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-ivory-300">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mb-2">Demo Mode — No Payment Required</span>
+          <h3 class="font-serif text-2xl font-bold text-espresso-950">Activate <span id="modal-plan-name">Plus</span></h3>
+          <p class="text-sm text-espresso-700 mt-0.5">Indicative Demo Tier: <strong id="modal-plan-price">₹899 / month</strong> (₹0 charged)</p>
+        </div>
+        <button type="button" onclick="closeModal('plan-modal')" class="p-1.5 rounded-lg text-espresso-700 hover:bg-ivory-200">✕</button>
+      </div>
+
+      <form id="plan-activation-form" class="mt-5 space-y-4">
+        <div>
+          <label for="demo-name" class="block text-xs font-semibold text-espresso-900 mb-1">Your Name (Optional for Demo)</label>
+          <input id="demo-name" type="text" placeholder="e.g., Aarav Reddy" class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 text-sm focus:outline-none focus:ring-2 focus:ring-amber-gold/50" />
+        </div>
+        <div>
+          <label for="demo-email" class="block text-xs font-semibold text-espresso-900 mb-1">Email (Optional for Demo)</label>
+          <input id="demo-email" type="email" placeholder="e.g., aarav@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 text-sm focus:outline-none focus:ring-2 focus:ring-amber-gold/50" />
+        </div>
+
+        <div class="space-y-2.5 pt-2">
+          <label class="flex items-start gap-2.5 text-xs text-espresso-700 cursor-pointer">
+            <input id="consent-dpdp" type="checkbox" required class="mt-0.5 rounded border-ivory-300 text-amber-gold focus:ring-amber-gold" />
+            <span>I consent to DrinkPass storing my demo profile locally in this browser (DPDP Act 2023 data minimisation notice).</span>
+          </label>
+          <label class="flex items-start gap-2.5 text-xs text-espresso-700 cursor-pointer">
+            <input id="consent-age" type="checkbox" required class="mt-0.5 rounded border-ivory-300 text-amber-gold focus:ring-amber-gold" />
+            <span>I acknowledge that any alcohol service at licensed Hyderabad venues requires 21+ government ID verification directly at the venue.</span>
+          </label>
+        </div>
+
+        <div class="pt-3 flex items-center gap-3">
+          <button type="button" onclick="closeModal('plan-modal')" class="flex-1 py-2.5 rounded-xl border border-ivory-300 text-sm font-semibold text-espresso-700 hover:bg-ivory-100">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-gold hover:bg-amber-light text-espresso-950 text-sm font-bold shadow">Activate Demo Pass</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Venue Reservation Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso-950/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-ivory-300 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="booking-venue-neighborhood" class="text-[11px] font-bold uppercase tracking-wider text-amber-gold">Jubilee Hills</span>
+          <h3 id="booking-venue-name" class="font-serif text-2xl font-bold text-espresso-950">Venue Name</h3>
+          <p id="booking-venue-benefit" class="text-xs text-emerald-700 font-semibold mt-1"></p>
+        </div>
+        <button type="button" onclick="closeModal('booking-modal')" class="p-1.5 rounded-lg text-espresso-700 hover:bg-ivory-200">✕</button>
+      </div>
+
+      <!-- Telangana Excise 21+ Compliance Note (shown only for Licensed 21+ venues) -->
+      <div id="booking-excise-note" class="hidden mt-4 p-3.5 rounded-xl bg-amber-pale/70 border border-amber-gold/40 text-xs text-espresso-900 leading-relaxed">
+        <strong>Telangana Excise Compliance (21+):</strong> Alcohol, if ordered, is sold and served directly by the licensed venue subject to 21+ ID verification. DrinkPass does not sell alcohol or offer prepaid alcohol redemption in this pilot.
+      </div>
+
+      <form id="booking-form" class="mt-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="booking-date" class="block text-xs font-semibold text-espresso-900 mb-1">Date</label>
+            <input id="booking-date" type="date" required class="w-full px-3 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 text-sm focus:outline-none focus:ring-2 focus:ring-amber-gold/50" />
+          </div>
+          <div>
+            <label for="booking-time" class="block text-xs font-semibold text-espresso-900 mb-1">Time Slot</label>
+            <select id="booking-time" required class="w-full px-3 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 text-sm focus:outline-none focus:ring-2 focus:ring-amber-gold/50">
+              <option value="10:30 AM">10:30 AM (Morning)</option>
+              <option value="01:00 PM">01:00 PM (Lunch / Brunch)</option>
+              <option value="04:30 PM">04:30 PM (Evening Coffee)</option>
+              <option value="07:30 PM" selected>07:30 PM (Dinner)</option>
+              <option value="09:00 PM">09:00 PM (Late Evening)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="booking-guests" class="block text-xs font-semibold text-espresso-900 mb-1">Guests</label>
+            <select id="booking-guests" class="w-full px-3 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 text-sm focus:outline-none focus:ring-2 focus:ring-amber-gold/50">
+              <option value="1 Guest">1 Guest</option>
+              <option value="2 Guests" selected>2 Guests</option>
+              <option value="4 Guests">4 Guests</option>
+              <option value="6 Guests">6 Guests</option>
+            </select>
+          </div>
+          <div>
+            <label for="booking-occasion" class="block text-xs font-semibold text-espresso-900 mb-1">Occasion</label>
+            <select id="booking-occasion" class="w-full px-3 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 text-sm focus:outline-none focus:ring-2 focus:ring-amber-gold/50">
+              <option value="Coffee & Work">Coffee &amp; Work</option>
+              <option value="Brunch & Hangout">Brunch &amp; Hangout</option>
+              <option value="Date Night">Date Night</option>
+              <option value="Group Outing">Group Outing</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-3 flex items-center gap-3">
+          <button type="button" onclick="closeModal('booking-modal')" class="flex-1 py-2.5 rounded-xl border border-ivory-300 text-sm font-semibold text-espresso-700 hover:bg-ivory-100">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-espresso-950 hover:bg-espresso-800 text-amber-light text-sm font-bold shadow">Confirm &amp; Generate QR</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Rate Experience Modal -->
+  <div id="rating-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso-950/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-ivory-300">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-gold">Member Feedback</span>
+          <h3 id="rating-venue-title" class="font-serif text-2xl font-bold text-espresso-950 mt-0.5">Rate Your Visit</h3>
+        </div>
+        <button type="button" onclick="closeModal('rating-modal')" class="p-1.5 rounded-lg text-espresso-700 hover:bg-ivory-200">✕</button>
+      </div>
+
+      <form id="rating-form" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-espresso-900 mb-2">Select Rating</label>
+          <div id="star-selector" class="flex items-center gap-2">
+            <!-- Stars rendered via JS -->
+          </div>
+        </div>
+        <div>
+          <label for="rating-comment" class="block text-xs font-semibold text-espresso-900 mb-1">Short Review (Optional)</label>
+          <textarea id="rating-comment" rows="3" placeholder="How was the ambience, seating, and QR check-in?" class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 text-sm focus:outline-none focus:ring-2 focus:ring-amber-gold/50"></textarea>
+        </div>
+        <div class="flex items-center gap-3 pt-2">
+          <button type="button" onclick="closeModal('rating-modal')" class="flex-1 py-2.5 rounded-xl border border-ivory-300 text-sm font-semibold text-espresso-700 hover:bg-ivory-100">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-gold hover:bg-amber-light text-espresso-950 text-sm font-bold">Submit Feedback</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. AUTHENTIC HYDERABAD VENUES DATASET (12 CURATED VENUES)
+    // =========================================================================
+    const HYDERABAD_VENUES = [
+      {
+        id: 'le-vantage',
+        name: 'Lé Vantage Café Bar',
+        neighborhood: 'Jubilee Hills',
+        cuisine: 'Café & Continental',
+        category: 'Specialty Café',
+        priceForTwo: 1300,
+        rating: 4.5,
+        timings: '11:00 AM – 11:30 PM',
+        occasions: ['Coffee & Work', 'Brunch & Hangout'],
+        licensed21: false,
+        benefit: 'Complimentary Artisanal Cold Brew or Mocktail with Main',
+        gradient: 'from-amber-900/90 via-stone-900 to-stone-950',
+        vibe: 'Mediterranean Courtyard'
+      },
+      {
+        id: 'bel-posto',
+        name: 'Bel Posto The Cafe',
+        neighborhood: 'Jubilee Hills',
+        cuisine: 'Artisanal Café & Healthy',
+        category: 'Specialty Café',
+        priceForTwo: 1200,
+        rating: 4.7,
+        timings: '08:30 AM – 10:30 PM',
+        occasions: ['Brunch & Hangout', 'Coffee & Work'],
+        licensed21: false,
+        benefit: 'Priority Patio Seating + 15% Off Artisanal Desserts',
+        gradient: 'from-emerald-950 via-stone-900 to-stone-950',
+        vibe: 'Garden Brunch Spot'
+      },
+      {
+        id: 'cafe-dori',
+        name: 'Cafe Dori',
+        neighborhood: 'Jubilee Hills',
+        cuisine: 'European Café & Roastery',
+        category: 'Specialty Café',
+        priceForTwo: 1800,
+        rating: 4.4,
+        timings: '09:00 AM – 11:00 PM',
+        occasions: ['Coffee & Work', 'Date Night'],
+        licensed21: false,
+        benefit: 'Complimentary Pour-Over Upgrade & Priority Booth',
+        gradient: 'from-stone-800 via-neutral-900 to-stone-950',
+        vibe: 'Minimalist Roastery'
+      },
+      {
+        id: 'ps-cheese',
+        name: 'PS Cheese Cafe',
+        neighborhood: 'Jubilee Hills',
+        cuisine: 'European Bistro & Desserts',
+        category: 'Bistro & Dining',
+        priceForTwo: 1200,
+        rating: 4.8,
+        timings: '10:00 AM – 11:00 PM',
+        occasions: ['Brunch & Hangout', 'Date Night'],
+        licensed21: false,
+        benefit: '15% Off Signature Cheesecakes & Non-Alcoholic Coolers',
+        gradient: 'from-yellow-950 via-stone-900 to-stone-950',
+        vibe: 'Cozy European Bistro'
+      },
+      {
+        id: 'farzi-cafe',
+        name: 'Farzi Cafe Hyderabad',
+        neighborhood: 'Jubilee Hills',
+        cuisine: 'Modern Indian & Lounge',
+        category: 'Licensed Lounge / Brewery (21+)',
+        priceForTwo: 2000,
+        rating: 4.5,
+        timings: '12:00 PM – 12:00 AM',
+        occasions: ['Date Night', 'Group Outing'],
+        licensed21: true,
+        benefit: 'Priority Lounge Table + Complimentary Signature Mocktail',
+        gradient: 'from-rose-950 via-stone-900 to-stone-950',
+        vibe: 'Modern Indian Tapas'
+      },
+      {
+        id: 'zythum-brewing',
+        name: 'Zythum Brewing Co.',
+        neighborhood: 'Jubilee Hills',
+        cuisine: 'Craft Brewery & Kitchen',
+        category: 'Licensed Lounge / Brewery (21+)',
+        priceForTwo: 1800,
+        rating: 4.6,
+        timings: '12:00 PM – 11:45 PM',
+        occasions: ['Group Outing'],
+        licensed21: true,
+        benefit: 'Priority Group Seating + 15% Off Woodfired Starters',
+        gradient: 'from-amber-950 via-neutral-900 to-stone-950',
+        vibe: 'Expansive Craft Brewery'
+      },
+      {
+        id: 'antera-kitchen',
+        name: 'AnTeRa Kitchen & Bar',
+        neighborhood: 'Jubilee Hills',
+        cuisine: 'Modern South Indian',
+        category: 'Licensed Lounge / Brewery (21+)',
+        priceForTwo: 1400,
+        rating: 4.5,
+        timings: '12:00 PM – 11:30 PM',
+        occasions: ['Group Outing', 'Date Night'],
+        licensed21: true,
+        benefit: 'Priority Reservation + Complimentary Filter Coffee / Dessert',
+        gradient: 'from-orange-950 via-stone-900 to-stone-950',
+        vibe: 'Contemporary Regional Dining'
+      },
+      {
+        id: 'cafe-eclat',
+        name: 'Cafe Eclat',
+        neighborhood: 'Gachibowli',
+        cuisine: 'Bakery, Matcha & Coffee',
+        category: 'Specialty Café',
+        priceForTwo: 1500,
+        rating: 4.4,
+        timings: '08:30 AM – 11:00 PM',
+        occasions: ['Coffee & Work', 'Brunch & Hangout'],
+        licensed21: false,
+        benefit: 'Complimentary Croissant or Matcha Upgrade on Weekday Visits',
+        gradient: 'from-teal-950 via-stone-900 to-stone-950',
+        vibe: 'Sunlit Artisan Bakery'
+      },
+      {
+        id: 'deli-9-bistro',
+        name: 'Deli 9 Bistro',
+        neighborhood: 'Gachibowli',
+        cuisine: 'Fusion Café & Rice Bowls',
+        category: 'Bistro & Dining',
+        priceForTwo: 900,
+        rating: 4.3,
+        timings: '10:00 AM – 11:00 PM',
+        occasions: ['Coffee & Work', 'Brunch & Hangout'],
+        licensed21: false,
+        benefit: '15% Off Iced Teas, Coffees & All-Day Bowls',
+        gradient: 'from-slate-900 via-stone-900 to-stone-950',
+        vibe: 'Casual Work-Friendly Bistro'
+      },
+      {
+        id: 'bake-factory',
+        name: 'The Bake Factory',
+        neighborhood: 'Gachibowli',
+        cuisine: 'All-Day Breakfast & Café',
+        category: 'Specialty Café',
+        priceForTwo: 1200,
+        rating: 4.4,
+        timings: '08:00 AM – 10:30 PM',
+        occasions: ['Brunch & Hangout'],
+        licensed21: false,
+        benefit: 'Complimentary Artisanal Brew with Any Breakfast Platter',
+        gradient: 'from-amber-900/80 via-stone-900 to-stone-950',
+        vibe: 'Warm All-Day Café'
+      },
+      {
+        id: 'zero40-brewing',
+        name: 'Zero40 Brewing',
+        neighborhood: 'Gachibowli',
+        cuisine: 'Craft Brewery & Woodfired Pizza',
+        category: 'Licensed Lounge / Brewery (21+)',
+        priceForTwo: 1800,
+        rating: 4.6,
+        timings: '12:00 PM – 11:45 PM',
+        occasions: ['Group Outing'],
+        licensed21: true,
+        benefit: 'Priority Weekend Table + 15% Off Non-Alcoholic Craft Sodas & Pizzas',
+        gradient: 'from-zinc-800 via-stone-900 to-stone-950',
+        vibe: 'Gachibowli Microbrewery'
+      },
+      {
+        id: 'cocos-bar-grill',
+        name: "COCO'S Bar & Grill",
+        neighborhood: 'Banjara Hills',
+        cuisine: 'Continental Grill & Lounge',
+        category: 'Licensed Lounge / Brewery (21+)',
+        priceForTwo: 1500,
+        rating: 4.4,
+        timings: '12:30 PM – 11:30 PM',
+        occasions: ['Date Night'],
+        licensed21: true,
+        benefit: 'Priority Terrace Table + Complimentary Signature Mocktail',
+        gradient: 'from-indigo-950 via-stone-900 to-stone-950',
+        vibe: 'Upscale Banjara Hills Grill'
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE (PERSISTED IN LOCALSTORAGE)
+    // =========================================================================
+    const STORAGE_KEY = 'drinkpass_hyd_demo_v1';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.warn('Could not read localStorage:', e);
+      }
+      return {
+        member: {
+          active: false,
+          tier: null,
+          priceLabel: null,
+          name: 'Guest Explorer',
+          email: '',
+          memberId: 'DP-GUEST-0000',
+          activatedAt: null
+        },
+        favorites: [],
+        itinerary: [],
+        bookings: []
+      };
+    }
+
+    let appState = loadState();
+    let showFavoritesOnly = false;
+    let pendingPlan = { tier: 'Plus', priceLabel: '₹899 / month' };
+    let activeBookingVenueId = null;
+    let activeRatingBookingId = null;
+    let selectedStarRating = 5;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Could not save localStorage:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. TOAST NOTIFICATIONS (REPLACES ALERT/CONFIRM)
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-espresso-950 text-emerald-300 border-emerald-500/40',
+        info: 'bg-espresso-950 text-amber-light border-amber-gold/40',
+        warning: 'bg-espresso-950 text-rose-300 border-rose-500/40'
+      };
+      toast.className = `toast-enter pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 4. DETERMINISTIC SVG QR CODE GENERATOR
+    // =========================================================================
+    function generateQrSvg(codeString) {
+      // Generates a crisp 21x21 QR-style SVG matrix deterministically from the booking code
+      let hash = 2166136261;
+      for (let i = 0; i < codeString.length; i++) {
+        hash ^= codeString.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      const size = 21;
+      let rects = '';
+
+      function isFinder(r, c) {
+        const topLeft = r < 7 && c < 7;
+        const topRight = r < 7 && c >= size - 7;
+        const bottomLeft = r >= size - 7 && c < 7;
+        return topLeft || topRight || bottomLeft;
+      }
+
+      function finderFilled(r, c) {
+        const lr = r < 7 ? r : r - (size - 7);
+        const lc = c < 7 ? c : c - (size - 7);
+        if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
+        if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
+        return false;
+      }
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          let filled = false;
+          if (isFinder(r, c)) {
+            filled = finderFilled(r, c);
+          } else {
+            hash = Math.imul(hash ^ (r * 31 + c * 17), 2246822519);
+            filled = ((hash >>> 0) % 10) < 5;
+          }
+          if (filled) {
+            rects += `<rect x="${c + 2}" y="${r + 2}" width="1" height="1" fill="#141210" />`;
+          }
+        }
+      }
+
+      return `<svg viewBox="0 0 25 25" class="w-24 h-24 rounded-xl bg-white p-1 border border-ivory-300 shrink-0" role="img" aria-label="QR Code for ${codeString}">${rects}</svg>`;
+    }
+
+    // =========================================================================
+    // 5. RENDER VENUES & FILTERING
+    // =========================================================================
+    function renderVenues() {
+      const search = document.getElementById('venue-search').value.trim().toLowerCase();
+      const neighborhood = document.getElementById('filter-neighborhood').value;
+      const category = document.getElementById('filter-category').value;
+      const occasion = document.getElementById('filter-occasion').value;
+      const budget = document.getElementById('filter-budget').value;
+
+      const filtered = HYDERABAD_VENUES.filter(v => {
+        if (showFavoritesOnly && !appState.favorites.includes(v.id)) return false;
+        if (neighborhood !== 'All' && v.neighborhood !== neighborhood) return false;
+        if (category !== 'All' && v.category !== category) return false;
+        if (occasion !== 'All' && !v.occasions.includes(occasion)) return false;
+        if (budget === 'under1200' && v.priceForTwo >= 1200) return false;
+        if (budget === '1200to1800' && (v.priceForTwo < 1200 || v.priceForTwo > 1800)) return false;
+        if (budget === 'above1800' && v.priceForTwo < 1800) return false;
+        if (search) {
+          const hay = `${v.name} ${v.neighborhood} ${v.cuisine} ${v.vibe} ${v.benefit}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('venue-results-count').textContent = `Showing ${filtered.length} of ${HYDERABAD_VENUES.length} Hyderabad venues`;
+      document.getElementById('fav-count-badge').textContent = appState.favorites.length;
+
+      const grid = document.getElementById('venues-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl border border-ivory-300 p-10 text-center">
+            <p class="font-serif text-xl font-bold text-espresso-950">No matching Hyderabad venues</p>
+            <p class="text-sm text-espresso-700 mt-1">Try adjusting your filters or clearing the search term.</p>
+            <button type="button" onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-xl bg-espresso-950 text-amber-light text-xs font-semibold">Reset Filters</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(v => {
+        const isFav = appState.favorites.includes(v.id);
+        const inPlan = appState.itinerary.includes(v.id);
+        return `
+          <article class="bg-white rounded-3xl border border-ivory-300/90 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between">
+            <div>
+              <!-- Styled Visual Header -->
+              <div class="bg-gradient-to-br ${v.gradient} p-5 text-ivory-50 relative">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/15 text-ivory-100 backdrop-blur-sm">${v.neighborhood}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/30">FSSAI Verified</span>
+                    ${v.licensed21 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-gold/25 text-amber-light border border-amber-gold/40">Licensed 21+</span>` : ''}
+                  </div>
+                  <button type="button" onclick="toggleFavorite('${v.id}')" aria-label="Save to Favorites" class="p-2 rounded-full bg-black/30 hover:bg-black/50 transition-colors">
+                    <svg class="w-4 h-4 ${isFav ? 'text-rose-400 fill-rose-400' : 'text-ivory-200'}" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="mt-6 flex items-end justify-between gap-2">
+                  <div>
+                    <p class="text-[11px] text-amber-light font-medium">${v.vibe}</p>
+                    <h3 class="font-serif text-xl font-bold text-white leading-snug">${v.name}</h3>
+                  </div>
+                  <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-gold text-espresso-950 text-xs font-bold">
+                    ★ ${v.rating.toFixed(1)}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-espresso-700">
+                  <span class="font-medium text-espresso-900">${v.cuisine}</span>
+                  <span class="font-semibold text-espresso-950">₹${v.priceForTwo.toLocaleString('en-IN')} for two</span>
+                </div>
+                <p class="text-xs text-espresso-700/80 mt-1">Timings: ${v.timings}</p>
+
+                <!-- DrinkPass Member Benefit Box -->
+                <div class="mt-4 p-3 rounded-xl bg-ivory-100 border border-ivory-300/80">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-amber-gold">DrinkPass Member Benefit</p>
+                  <p class="text-xs font-medium text-espresso-900 mt-0.5">${v.benefit}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Actions -->
+            <div class="px-5 pb-5 pt-1 flex items-center gap-2.5">
+              <button type="button" onclick="toggleItinerary('${v.id}')" class="flex-1 py-2.5 px-3 rounded-xl border text-xs font-semibold transition-colors ${inPlan ? 'bg-amber-pale border-amber-gold text-espresso-950' : 'border-ivory-300 text-espresso-800 hover:border-amber-gold'}">
+                ${inPlan ? '✓ In Outing Plan' : '+ Outing Plan'}
+              </button>
+              <button type="button" onclick="openBookingModal('${v.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-espresso-950 hover:bg-espresso-800 text-amber-light text-xs font-bold transition-colors">
+                Reserve &amp; Get Pass
+              </button>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function resetFilters() {
+      document.getElementById('venue-search').value = '';
+      document.getElementById('filter-neighborhood').value = 'All';
+      document.getElementById('filter-category').value = 'All';
+      document.getElementById('filter-occasion').value = 'All';
+      document.getElementById('filter-budget').value = 'All';
+      showFavoritesOnly = false;
+      document.getElementById('toggle-favs-filter').classList.remove('ring-2', 'ring-amber-gold');
+      renderVenues();
+    }
+
+    function toggleFavorite(venueId) {
+      const idx = appState.favorites.indexOf(venueId);
+      if (idx === -1) {
+        appState.favorites.push(venueId);
+        showToast('Saved to your favourites.', 'info');
+      } else {
+        appState.favorites.splice(idx, 1);
+        showToast('Removed from favourites.', 'info');
+      }
+      saveState();
+      renderVenues();
+    }
+
+    // =========================================================================
+    // 6. MULTI-VENUE OUTING PLANNER
+    // =========================================================================
+    function toggleItinerary(venueId) {
+      const idx = appState.itinerary.indexOf(venueId);
+      if (idx === -1) {
+        if (appState.itinerary.length >= 4) {
+          showToast('Outing plan supports up to 4 stops.', 'warning');
+          return;
+        }
+        appState.itinerary.push(venueId);
+        showToast('Added venue to your Outing Plan.', 'success');
+      } else {
+        appState.itinerary.splice(idx, 1);
+        showToast('Removed venue from Outing Plan.', 'info');
+      }
+      saveState();
+      renderVenues();
+      renderItinerary();
+    }
+
+    function loadCuratedItinerary(key) {
+      const circuits = {
+        'jubilee-cafe': ['cafe-dori', 'bel-posto', 'ps-cheese'],
+        'gachibowli-weekend': ['cafe-eclat', 'zero40-brewing'],
+        'date-night': ['le-vantage', 'farzi-cafe']
+      };
+      appState.itinerary = circuits[key] || [];
+      saveState();
+      renderVenues();
+      renderItinerary();
+      showToast('Curated Hyderabad circuit loaded!', 'success');
+    }
+
+    function clearItinerary() {
+      appState.itinerary = [];
+      saveState();
+      renderVenues();
+      renderItinerary();
+      showToast('Outing plan cleared.', 'info');
+    }
+
+    function bookFirstInItinerary() {
+      if (appState.itinerary.length > 0) {
+        openBookingModal(appState.itinerary[0]);
+      }
+    }
+
+    function renderItinerary() {
+      const list = document.getElementById('itinerary-list');
+      const summary = document.getElementById('itinerary-summary');
+      const navBadge = document.getElementById('nav-planner-count');
+
+      if (appState.itinerary.length > 0) {
+        navBadge.textContent = appState.itinerary.length;
+        navBadge.classList.remove('hidden');
+      } else {
+        navBadge.classList.add('hidden');
+      }
+
+      if (appState.itinerary.length === 0) {
+        list.innerHTML = `
+          <div class="p-8 rounded-2xl bg-ivory-100 border border-dashed border-ivory-300 text-center">
+            <p class="text-sm font-semibold text-espresso-900">Your outing plan is empty</p>
+            <p class="text-xs text-espresso-700 mt-1">Click "+ Outing Plan" on any Hyderabad venue or load a curated circuit on the left.</p>
+          </div>`;
+        summary.classList.add('hidden');
+        return;
+      }
+
+      let totalBudget = 0;
+      list.innerHTML = appState.itinerary.map((id, index) => {
+        const v = HYDERABAD_VENUES.find(item => item.id === id);
+        if (!v) return '';
+        totalBudget += v.priceForTwo;
+        return `
+          <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-ivory-50 border border-ivory-300">
+            <div class="flex items-center gap-3.5">
+              <span class="w-7 h-7 rounded-full bg-espresso-950 text-amber-light text-xs font-bold flex items-center justify-center shrink-0">${index + 1}</span>
+              <div>
+                <p class="font-semibold text-sm text-espresso-950">${v.name}</p>
+                <p class="text-xs text-espresso-700">${v.neighborhood} · ₹${v.priceForTwo.toLocaleString('en-IN')} for two</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openBookingModal('${v.id}')" class="px-3 py-1.5 rounded-lg bg-espresso-950 text-amber-light text-xs font-semibold hover:bg-espresso-800">Book</button>
+              <button type="button" onclick="toggleItinerary('${v.id}')" aria-label="Remove" class="p-1.5 rounded-lg text-espresso-700 hover:bg-ivory-200 text-xs">✕</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('itinerary-budget').textContent = `₹${totalBudget.toLocaleString('en-IN')}`;
+      summary.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 7. DEMO MEMBERSHIP ACTIVATION (STRICTLY NO PAYMENT MODE)
+    // =========================================================================
+    function openPlanModal(tier, priceLabel) {
+      pendingPlan = { tier, priceLabel };
+      document.getElementById('modal-plan-name').textContent = tier;
+      document.getElementById('modal-plan-price').textContent = priceLabel;
+      if (appState.member.name && appState.member.name !== 'Guest Explorer') {
+        document.getElementById('demo-name').value = appState.member.name;
+      }
+      if (appState.member.email) {
+        document.getElementById('demo-email').value = appState.member.email;
+      }
+      openModal('plan-modal');
+    }
+
+    document.getElementById('plan-activation-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('demo-name').value.trim();
+      const emailInput = document.getElementById('demo-email').value.trim();
+      const randId = Math.floor(1000 + Math.random() * 9000);
+
+      appState.member = {
+        active: true,
+        tier: pendingPlan.tier,
+        priceLabel: pendingPlan.priceLabel,
+        name: nameInput || 'Hyderabad Explorer',
+        email: emailInput,
+        memberId: `DP-HYD-${randId}`,
+        activatedAt: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+      };
+
+      saveState();
+      closeModal('plan-modal');
+      renderMemberStatus();
+      showToast(`${pendingPlan.tier} Membership activated in Demo Mode!`, 'success');
+      document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function renderMemberStatus() {
+      const m = appState.member;
+      const navText = document.getElementById('nav-status-text');
+      const navDot = document.getElementById('nav-status-dot');
+      const cardBadge = document.getElementById('card-status-badge');
+      const cardName = document.getElementById('card-member-name');
+      const cardTier = document.getElementById('card-tier');
+      const cardId = document.getElementById('card-member-id');
+      const cardValidity = document.getElementById('card-validity');
+
+      if (m.active) {
+        navText.textContent = `${m.tier} Member (Demo)`;
+        navDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        cardBadge.textContent = 'Active Demo';
+        cardBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+        cardName.textContent = m.name;
+        cardTier.textContent = `${m.tier} (${m.priceLabel})`;
+        cardId.textContent = m.memberId;
+        cardValidity.textContent = `Activated ${m.activatedAt}`;
+      } else {
+        navText.textContent = 'Guest';
+        navDot.className = 'w-2 h-2 rounded-full bg-ivory-300';
+        cardBadge.textContent = 'Guest Mode';
+        cardBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-espresso-800 text-ivory-300 border border-espresso-700';
+        cardName.textContent = 'Guest Explorer';
+        cardTier.textContent = 'None (Select a Demo Plan)';
+        cardId.textContent = 'DP-GUEST-0000';
+        cardValidity.textContent = 'Demo Session';
+      }
+    }
+
+    // =========================================================================
+    // 8. RESERVATION BOOKING, QR CHECK-IN & FEEDBACK
+    // =========================================================================
+    function openBookingModal(venueId) {
+      const venue = HYDERABAD_VENUES.find(v => v.id === venueId);
+      if (!venue) return;
+      activeBookingVenueId = venueId;
+
+      document.getElementById('booking-venue-neighborhood').textContent = venue.neighborhood;
+      document.getElementById('booking-venue-name').textContent = venue.name;
+      document.getElementById('booking-venue-benefit').textContent = `Member Benefit: ${venue.benefit}`;
+
+      const exciseNote = document.getElementById('booking-excise-note');
+      if (venue.licensed21) {
+        exciseNote.classList.remove('hidden');
+      } else {
+        exciseNote.classList.add('hidden');
+      }
+
+      // Default date to today
+      const today = new Date().toISOString().split('T')[0];
+      const dateInput = document.getElementById('booking-date');
+      dateInput.min = today;
+      dateInput.value = today;
+
+      openModal('booking-modal');
+    }
+
+    document.getElementById('booking-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const venue = HYDERABAD_VENUES.find(v => v.id === activeBookingVenueId);
+      if (!venue) return;
+
+      const code = `DP-HYD-${Math.floor(1000 + Math.random() * 9000)}`;
+      const booking = {
+        id: 'bk_' + Date.now(),
+        code,
+        venueId: venue.id,
+        venueName: venue.name,
+        neighborhood: venue.neighborhood,
+        benefit: venue.benefit,
+        date: document.getElementById('booking-date').value,
+        time: document.getElementById('booking-time').value,
+        guests: document.getElementById('booking-guests').value,
+        occasion: document.getElementById('booking-occasion').value,
+        status: 'Confirmed',
+        redeemedAt: null,
+        rating: null,
+        review: ''
+      };
+
+      appState.bookings.unshift(booking);
+      saveState();
+      closeModal('booking-modal');
+      renderBookings();
+      showToast(`Reservation confirmed! Code: ${code}`, 'success');
+      document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function simulateQrScan(bookingId) {
+      const bk = appState.bookings.find(b => b.id === bookingId);
+      if (!bk) return;
+      if (bk.status === 'Redeemed') {
+        showToast('Duplicate redemption blocked — QR already used.', 'warning');
+        return;
+      }
+      bk.status = 'Redeemed';
+      bk.redeemedAt = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      saveState();
+      renderBookings();
+      showToast(`QR ${bk.code} verified! Checked in at ${bk.redeemedAt}.`, 'success');
+    }
+
+    function cancelBooking(bookingId) {
+      const bk = appState.bookings.find(b => b.id === bookingId);
+      if (!bk || bk.status !== 'Confirmed') return;
+      bk.status = 'Cancelled';
+      saveState();
+      renderBookings();
+      showToast(`Reservation ${bk.code} cancelled.`, 'info');
+    }
+
+    function openRatingModal(bookingId) {
+      const bk = appState.bookings.find(b => b.id === bookingId);
+      if (!bk) return;
+      activeRatingBookingId = bookingId;
+      selectedStarRating = bk.rating || 5;
+      document.getElementById('rating-venue-title').textContent = `Rate ${bk.venueName}`;
+      document.getElementById('rating-comment').value = bk.review || '';
+      renderStarSelector();
+      openModal('rating-modal');
+    }
+
+    function renderStarSelector() {
+      const container = document.getElementById('star-selector');
+      container.innerHTML = [1, 2, 3, 4, 5].map(num => `
+        <button type="button" onclick="selectStar(${num})" class="text-2xl transition-transform hover:scale-110 ${num <= selectedStarRating ? 'text-amber-gold' : 'text-ivory-300'}">★</button>
+      `).join('');
+    }
+
+    function selectStar(num) {
+      selectedStarRating = num;
+      renderStarSelector();
+    }
+
+    document.getElementById('rating-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const bk = appState.bookings.find(b => b.id === activeRatingBookingId);
+      if (!bk) return;
+      bk.rating = selectedStarRating;
+      bk.review = document.getElementById('rating-comment').value.trim();
+      saveState();
+      closeModal('rating-modal');
+      renderBookings();
+      showToast('Thank you! Your feedback has been recorded.', 'success');
+    });
+
+    function renderBookings() {
+      const list = document.getElementById('bookings-list');
+      const summaryPill = document.getElementById('bookings-summary-pill');
+      const navBadge = document.getElementById('nav-bookings-count');
+
+      summaryPill.textContent = `${appState.bookings.length} Booking${appState.bookings.length === 1 ? '' : 's'}`;
+      if (appState.bookings.length > 0) {
+        navBadge.textContent = appState.bookings.length;
+        navBadge.classList.remove('hidden');
+      } else {
+        navBadge.classList.add('hidden');
+      }
+
+      if (appState.bookings.length === 0) {
+        list.innerHTML = `
+          <div class="bg-white rounded-3xl border border-ivory-300 p-8 text-center">
+            <p class="font-serif text-lg font-bold text-espresso-950">No reservations yet</p>
+            <p class="text-xs text-espresso-700 mt-1">Reserve any Hyderabad venue above to generate your instant QR pass.</p>
+            <a href="#venues" class="inline-block mt-4 px-5 py-2.5 rounded-xl bg-espresso-950 text-amber-light text-xs font-semibold">Explore Venues</a>
+          </div>`;
+        return;
+      }
+
+      list.innerHTML = appState.bookings.map(bk => {
+        const statusStyles = {
+          Confirmed: 'bg-amber-pale text-espresso-950 border-amber-gold/40',
+          Redeemed: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+          Cancelled: 'bg-rose-100 text-rose-800 border-rose-300'
+        };
+        const statusLabel = bk.status === 'Redeemed' ? `Checked In / Redeemed (${bk.redeemedAt})` : bk.status;
+
+        return `
+          <div class="bg-white rounded-3xl border border-ivory-300 p-5 shadow-sm flex flex-col sm:flex-row gap-5 items-start sm:items-center justify-between">
+            <div class="flex items-start gap-4">
+              <div class="${bk.status === 'Cancelled' ? 'opacity-40 grayscale' : ''}">
+                ${generateQrSvg(bk.code)}
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-ivory-200 text-espresso-950">${bk.code}</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${statusStyles[bk.status]}">${statusLabel}</span>
+                </div>
+                <h4 class="font-serif text-lg font-bold text-espresso-950 mt-1.5">${bk.venueName}</h4>
+                <p class="text-xs text-espresso-700">${bk.neighborhood} · ${bk.date} at ${bk.time} · ${bk.guests}</p>
+                <p class="text-xs text-emerald-700 font-medium mt-1">${bk.benefit}</p>
+                ${bk.rating ? `<p class="text-xs text-amber-gold font-semibold mt-1.5">Your Rating: ${'★'.repeat(bk.rating)}${'☆'.repeat(5 - bk.rating)} ${bk.review ? `— "${bk.review}"` : ''}</p>` : ''}
+              </div>
+            </div>
+
+            <div class="flex sm:flex-col gap-2 w-full sm:w-auto shrink-0">
+              ${bk.status === 'Confirmed' ? `
+                <button type="button" onclick="simulateQrScan('${bk.id}')" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-espresso-950 hover:bg-espresso-800 text-amber-light text-xs font-bold transition-colors">
+                  Simulate Venue QR Scan
+                </button>
+                <button type="button" onclick="cancelBooking('${bk.id}')" class="px-4 py-2 rounded-xl border border-ivory-300 hover:border-rose-400 text-espresso-700 hover:text-rose-600 text-xs font-semibold transition-colors">
+                  Cancel
+                </button>
+              ` : ''}
+              ${bk.status === 'Redeemed' ? `
+                <button type="button" disabled class="px-4 py-2 rounded-xl bg-ivory-200 text-espresso-700 text-xs font-semibold cursor-not-allowed">
+                  ✓ QR Locked (Used)
+                </button>
+                <button type="button" onclick="openRatingModal('${bk.id}')" class="px-4 py-2 rounded-xl bg-amber-gold hover:bg-amber-light text-espresso-950 text-xs font-bold transition-colors">
+                  ${bk.rating ? 'Edit Rating' : 'Rate Experience'}
+                </button>
+              ` : ''}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. MODAL & UI HELPERS
+    // =========================================================================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function resetDemoState() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = loadState();
+      renderMemberStatus();
+      renderVenues();
+      renderItinerary();
+      renderBookings();
+      showToast('Demo session reset to Guest mode.', 'info');
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+    });
+
+    ['venue-search', 'filter-neighborhood', 'filter-category', 'filter-occasion', 'filter-budget'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderVenues);
+      document.getElementById(id).addEventListener('change', renderVenues);
+    });
+
+    document.getElementById('reset-filters-btn').addEventListener('click', resetFilters);
+
+    document.getElementById('toggle-favs-filter').addEventListener('click', function() {
+      showFavoritesOnly = !showFavoritesOnly;
+      this.classList.toggle('ring-2', showFavoritesOnly);
+      this.classList.toggle('ring-amber-gold', showFavoritesOnly);
+      renderVenues();
+    });
+
+    // Close modals on backdrop click
+    ['plan-modal', 'booking-modal', 'rating-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', function(e) {
+        if (e.target === this) closeModal(id);
+      });
+    });
+
+    // Initial render
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMemberStatus();
+      renderVenues();
+      renderItinerary();
+      renderBookings();
+    });
+  </script>
+</body>
+</html>
